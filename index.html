@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Denni Tan</title>
+<meta name="claude:search" content="Personal portfolio website of Denni Tan, an IT student at Nanyang Polytechnic. Projects are sorted by polytechnic, ITE, personal and secondary school, and each opens in a window with details, images and links. Also shows work experience, certificates and contact links. Clean, formal white and navy design.">
+<meta name="description" content="Denni Tan, IT student at Nanyang Polytechnic. Projects, work experience and certificates.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1a2b);--band:light-dark(#edf2f7,#15253b);--ink:light-dark(#14233a,#eef3f9);--soft:light-dark(#4b5b72,#b4c1d3);--navy:#12305a;--link:light-dark(#0f4c9c,#9cc3f7);--line:light-dark(#cdd7e3,#30445f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.15;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:20px}p{margin:0;max-width:66ch}
+a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:3px solid #4a90e2;outline-offset:3px}
+img{display:block;width:100%;height:auto}button{font:inherit;color:inherit}
+.w{max-width:1160px;margin:auto;padding:0 24px}section{padding:72px 0}.band{background:var(--band)}
+.tbc{background:#ffe08a;color:#3b2c00;padding:1px 7px;font-weight:500}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 32px;margin-bottom:32px}.head p{color:var(--soft)}
+@media(max-width:600px){section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.top b{white-space:nowrap}.top nav{display:flex;overflow-x:auto}
+.top nav a{color:var(--ink);text-decoration:none;padding:18px 12px;font-size:16px;white-space:nowrap}.top nav a:hover{color:var(--link);text-decoration:underline}
+@media(max-width:760px){.top .w{padding:0 0 0 16px}.top b{display:none}.top nav a{padding:15px 11px}}
+.hero{background:var(--navy);color:#fff;padding:clamp(48px,7vw,88px) 0}
+h1{font-size:clamp(42px,6vw,68px)}
+.hero p{font-size:19px;color:#d7e3f3;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}.btns a{padding:12px 20px;font-weight:600;text-decoration:none;border:1px solid #fff;color:#fff}.btns a:first-child{background:#fff;color:#12305a}.btns a:hover{text-decoration:underline}
+</style>
+<div class="top"><div class="w"><b>Denni Tan</b><nav aria-label="Main"><a href="#polytechnic">Polytechnic</a><a href="#ite">ITE</a><a href="#personal">Personal</a><a href="#secondary">Secondary</a><a href="#experience">Experience</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></nav></div></div>
+<header class="hero"><div class="w"><div><h1>Denni Tan</h1>
+<p>Information technology student at Nanyang Polytechnic. I build web apps, Unity games and app designs, and I lead the NYP Cloud Computing Club’s Open House game project.</p>
+<div class="btns"><a href="#polytechnic">View projects</a><a href="#contact">Contact me</a></div></div></div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.lead{grid-column:1/-1}.lead strong{font-size:24px}
+.p{display:flex;flex-direction:column;text-align:left;background:var(--bg);border:1px solid var(--line);padding:0;cursor:pointer}
+.p:hover{border-color:var(--link)}.p:hover .open{text-decoration:underline}
+.p img{aspect-ratio:16/10;object-fit:cover;object-position:top}.p .t{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.p strong{font-size:19px;line-height:1.25}.p span{color:var(--soft);font-size:16px;line-height:1.5}.p .open{color:var(--link);font-weight:600;margin-top:auto;padding-top:6px}
+@media(max-width:920px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<section id="polytechnic"><div class="w"><div class="head"><h2>Polytechnic projects</h2><p>Nanyang Polytechnic, Diploma in Information Technology, April 2026 to now</p></div><div class="grid" data-g="nyp"></div></div></section>
+<section id="ite" class="band"><div class="w"><div class="head"><h2>ITE projects</h2><p>Higher Nitec in Immersive Applications &amp; Game, 2023 to 2025</p></div><div class="grid" data-g="ite"></div></div></section>
+<section id="personal"><div class="w"><div class="head"><h2>Personal projects</h2><p>Live online and free to try</p></div><div class="grid" data-g="own"></div></div></section>
+<section id="secondary" class="band"><div class="w"><div class="head"><h2>Secondary school project</h2><p>Yuying Secondary School, 2019 to 2022</p></div><div class="grid" data-g="sec"></div></div></section>
+
+<style>
+.row{display:grid;grid-template-columns:220px 1fr;gap:4px 32px;padding:22px 0;border-top:1px solid var(--line)}.row>span{color:var(--soft)}.row h3{margin-bottom:5px}.row p{color:var(--soft)}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.awards{margin-top:52px}.awards h3{margin-bottom:14px;font-size:22px}.awards ul{list-style:none;margin:0;padding:0}.awards li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--line)}
+</style>
+<section id="experience"><div class="w"><div class="head"><h2>Experience</h2></div>
+<div class="row"><span>2026 to now</span><div><h3>NYP Cloud Computing Club</h3><p>Subcommittee member and project lead for the NYP Cloud Computing Open House game. Also helping organise the Alibaba Cloud × NYP Hackathon.</p></div></div>
+<div class="row"><span>24 May 2026 to now</span><div><h3>Jollibee</h3><p>Part of the restaurant team, mainly on food assembly and the counter.</p></div></div>
+<div class="row"><span>Sep 2024 to Apr 2025</span><div><h3>Coventry Enterprises Singapore</h3><p>IT Operations Support Intern. Handled several client projects independently and created training scenarios for clients to practise IT operations and support.</p></div></div>
+<div class="row"><span>Dec 2023 to Jan 2024, Nov to Dec 2022</span><div><h3>Goldwood Trading</h3><p>Retail Assistant, part-time. Cashier, restocking, customer service and queue management.</p></div></div>
+<div class="row"><span>Jun to Aug 2023</span><div><h3>Gifts Greetings</h3><p>Retail Assistant, part-time. Cashier, customer service, restocking and gift wrapping.</p></div></div>
+<div class="row"><span>Sep 2021 to Jan 2022</span><div><h3>McDonald’s</h3><p>Fast food worker, part-time. Cashier, order taking and packing.</p></div></div>
+</div></section>
+
+<style>.c .p img{aspect-ratio:4/3;object-fit:contain;background:#fff}</style>
+<section id="certificates" class="band"><div class="w"><div class="head"><h2>Certificates</h2></div><div class="grid c" data-g="cert"></div>
+<div class="awards"><h3>Awards and volunteering</h3><div class="grid c" data-g="award"></div></div>
+<div class="awards"><h3>Other certificates</h3><ul id="other"></ul></div></div></section>
+</main>
+<style>footer{background:var(--navy);color:#fff;padding:64px 0}footer p{color:#d7e3f3;margin:10px 0 18px}footer a{color:#fff}.links{display:flex;flex-wrap:wrap;gap:6px 32px;font-size:18px;font-weight:600}.links a{padding:9px 0}.fine{font-size:14px;margin:32px 0 0!important}
+dialog{width:min(860px,100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0a1626cc}
+.bar{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:22px 26px 16px;border-bottom:1px solid var(--line)}.bar h2{font-size:26px}
+.in{overflow-y:auto;padding:22px 26px 28px;flex:1}.in h4{font-size:17px;margin:24px 0 6px}.in ul{margin:0;padding-left:20px}.in li{margin:4px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 24px;margin:0 0 4px;padding-bottom:20px;border-bottom:1px solid var(--line)}.facts dt{color:var(--soft);font-size:15px}.facts dd{margin:0;font-weight:600}
+.media{display:grid;gap:14px;margin-top:24px}.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;flex:none;background:none;border:1px solid var(--line);padding:10px 16px;font-weight:600;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--link)}.go a{background:var(--navy);color:#fff;border-color:var(--navy);text-decoration:none}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:12px 26px;border-top:1px solid var(--line)}
+@media(max-width:600px){.bar,.in,.nav{padding-left:18px;padding-right:18px}}
+</style>
+<footer id="contact"><div class="w"><h2>Contact</h2><p>Email is the best way to reach me.</p><div class="links"><a href="mailto:dennixdmain@gmail.com">dennixdmain@gmail.com</a><a href="https://www.linkedin.com/in/dennitan/">LinkedIn</a><a href="https://github.com/DenniXDReal">GitHub</a></div><p class="fine">School projects that use company names are student work, not made for or endorsed by those companies.</p></div></footer>
+<dialog id="d" aria-labelledby="dt"><div class="bar"><h2 id="dt"></h2><button class="btn" id="x">Close</button></div><div class="in" id="db" tabindex="-1"></div><div class="nav"><button class="btn" id="pv">Previous</button><button class="btn" id="nx">Next</button></div></dialog>
+
+<script>
+{
+// HOW TO EDIT
+// Copy one { } block to add an item. g = section (nyp, ite, own, sec, cert, award). img = list of [file in img/, description].
+// cover:0 hides the picture on the card. links = list of [label, address]. Text in [[ ]] shows as a yellow "to confirm" label.
+const items=[
+{id:'open-house-game',g:'nyp',t:'NYP Cloud Computing Open House game',s:'A browser game that teaches Open House visitors the basics of cloud computing.',cover:0,role:'Subcommittee member and project lead',tech:'Unity WebGL, C#, Firebase',when:'2026, in progress',team:'NYP Cloud Computing Club',about:'Visitors with no cloud background play short quests to bring the NYP cloud network back online. A visit takes about five minutes.',did:['Wrote the game design document','Built the quest system and the shared network progress meter','Built sign-up and player data with Firebase','Combined the lobby and every minigame into one game'],credit:'Artwork, storyline and some minigames were made by my teammates.',img:[['quest','Title screen of the Open House game']],links:[['Play the game','https://dennixdreal.github.io/nyp-cloud-game/']]},
+{id:'digibank',g:'nyp',t:'DBS digibank redesign',s:'A banking app redesign that makes everyday features easier to find.',role:'UX designer',tech:'Adobe XD',when:'2026',team:'Team of 4, Business Innovation & Enterprise module',about:'A student redesign of the digibank app, based on user personas and a gap analysis.',did:['Designed simple and advanced modes, and shortcuts users can customise','Designed a chat assistant and faster PayNow transfers','Designed a quest that rewards users for exploring features','Built the interactive prototype'],img:[['digibank','Redesigned home, chat assistant and exploration quest screens']]},
+{id:'task-register',g:'nyp',t:'CLA Asia task register',s:'One board for an audit firm’s tasks from Outlook and Excel.',role:'Member 1 of 4: email sync and account linking',tech:'Python, Flask, SQLite, Azure',when:'2026, in progress',team:'Team of 4, web app development module (WDP)',about:'Staff tasks are spread over emails and spreadsheets. This web app gathers them on one board with owners, status and deadlines.',did:['Working on Microsoft account sign-in','Working on capturing tasks from Outlook email']},
+{id:'recap-studio',g:'nyp',t:'Recap Studio',s:'Turns class materials into study notes and quizzes.',role:'Solution architect and front-end developer',tech:'React, AWS Lambda, DynamoDB, API Gateway, Bedrock, Textract',when:'August 2026',team:'AWS × NYP Hackathon',about:'Students upload class materials and get a recap, a quiz and a study chatbot.',did:['Designed the AWS architecture','Built the React prototype','Wrote the AI prompts for brief, standard and detailed notes']},
+{id:'badminton-hub',g:'nyp',t:'SG Badminton Hub',s:'A website for learning badminton, comparing gear and finding courts.',role:'Front-end developer',tech:'HTML, CSS, Bootstrap, JavaScript',when:'2026, semester 1',team:'Web development module',about:'A five-page responsive website for badminton players in Singapore.',did:['Built the gear page, which loads and filters products from a data file','Built the court finder, which uses my own JSON API'],credit:'The sign-up form was made by a teammate.'},
+{id:'vr-room',g:'ite',t:'VR Room',s:'A virtual reality room with computer parts to explore.',role:'Main developer',tech:'Unity, C#, XR Interaction Toolkit',when:'2025',about:'A VR scene in Unity with interactive computer parts such as a case, CPU, graphics card and memory.'},
+{id:'geospatial',g:'ite',t:'Geospatial project',s:'An augmented reality project made in Unity.',role:'Main developer',tech:'Unity',when:'2025',about:'An augmented reality (AR) showcase. The project was made to demonstrate AR as a topic, using geospatial features.'},
+{id:'anime-title-rng',g:'ite',t:'Anime Title RNG',s:'Roll, keep or sell to reach a money goal before time runs out.',role:'Main developer',tech:'Unity',about:'Each roll gives the player something to keep or sell. The goal is to reach the target amount before the timer ends, with luck boosts to help.',when:'May 2024',img:[['roll','Game screen with Keep, Sell and Roll buttons, a timer and a money goal']],links:[['Play Anime Title RNG','https://dennixdreal.github.io/anime-title-rng/']]},
+{id:'grandpa-care',g:'ite',t:'Grandpa Care Simulator',s:'A simulator game about caring for a grandfather.',role:'Main developer',tech:'Unity'},
+{id:'aw-app',g:'ite',t:'A&W app design',s:'An app design for ordering food, with login and sign-up.',role:'Group leader',tech:'Adobe XD',team:'Group project',about:'A mobile app design in the restaurant’s colours, with login by phone number and sign-up options.',img:[['aw','Login screen of the A&W app design']]},
+{id:'store',g:'ite',t:'DenniXD store website',s:'A shop website with product, about and contact pages.',role:'Main developer',tech:'HTML, made in VS Code',about:'A multi-page shop website with an image slider on the home page.',img:[['store','Home page of the store website with an image slider']]},
+{id:'data-program',g:'ite',t:'Year-range data program',s:'A menu program that looks up data by ten-year period.',role:'Main programmer',tech:'Python, made in VS Code',team:'Group 1',about:'The user picks a period between 1978 and 2017 from a text menu and the program shows the data for those years.',img:[['python','Text menu with four year periods to choose from']]},
+{id:'mala-video',g:'ite',t:'Mala Reviews video',s:'A one-minute video about mala at the ITE Central food court.',role:'Storyboard, script, filming and editing',tech:'Video production',when:'May 2023',about:'A short food video planned from storyboard to final edit.',img:[['mala','A bowl of mala noodles from the video'],['storyboard','Storyboard with six planned scenes']]},
+{id:'food-photos',g:'ite',t:'Food photo editing',s:'Ten food photos edited for a clean, bright look.',role:'Photo editor',tech:'Adobe Photoshop',when:'May 2023',about:'A set of ten dishes, edited and exported for print and screen, then made into a slideshow video.',img:[['food','Chicken chop with pasta and fries'],['food2','Three bowls of mala noodles'],['food3','Japanese curry rice with egg and cutlet']]},
+{id:'orders',g:'ite',t:'Orders data workbook',s:'Turns raw sales orders into clear answers and charts.',role:'Individual project',tech:'Microsoft Excel',when:'February 2023',about:'A file of sales orders imported, checked and analysed in Excel.',did:['Set up data validation, filters and sorting','Added calculated columns with formulas','Built charts from the results']},
+{id:'mednaviguide',g:'own',t:'MedNaviGuide',s:'A clinic finder for Singapore with 851 places to search.',role:'Developer',tech:'JavaScript, Firebase, Google Maps, Gemini API',when:'2026',about:'Search clinics, polyclinics, pharmacies and hospitals by region, type and subsidy, with opening hours and booking links.',did:['Built the search, filters and paging','Added a map view and a feedback form','Worked on an AI chat assistant to point users to the right type of care'],img:[['mednavi','Search page with filters and a table of clinics']],links:[['Open MedNaviGuide','https://dennixdreal.github.io/mednaviguide/']]},
+{id:'shop-rescue',g:'own',t:'Shop Rescue',s:'A game about saving a small shop with messy stock and old prices.',role:'Game concept and direction',tech:'Built with AI coding tools, published on Qoder',when:'December 2026',about:'Players help Lim’s Mini Mart: pick products, arrange the shelf, count stock, set prices in several currencies and reorder before opening. Made for the NYP Qoder workshop showcase.',img:[['shop','Lim’s Mini Mart, with the shopkeeper asking for help']],links:[['Play Shop Rescue','https://shop-rescue-uscubleu48o.qoder.website/']]},
+{id:'city-saver',g:'sec',t:'City Saver',s:'Fight off viruses in a city at night, with limited bullets and a shield.',role:'Game developer',tech:'Scratch',when:'2021',about:'Players shoot viruses to keep the city safe, alone or with a second player on the same keyboard. Viruses get stronger with each level, and health pick-ups help players survive.',award:'Silver Award, Game Category, 2021 Animation and Game-Making Competition (Ministry of Education, Singapore).',img:[['scratch','A purple figure facing green viruses in a city at night'],['silver','Silver Award certificate for the 2021 Animation and Game-Making Competition']]},
+...[['google','Google IT Support','Professional Certificate','19 September 2023','professional-cert/274XRDNBN5MX'],['c1','Technical Support Fundamentals','Course certificate','9 May 2023','NN5YNBGL87TJ'],['c2','The Bits and Bytes of Computer Networking','Course certificate','4 August 2023','ENRE7NN7RL38'],['c4','Operating Systems and You: Becoming a Power User','Course certificate','6 August 2023','KKVSXV2JE36U'],['c3','System Administration and IT Infrastructure Services','Course certificate','9 August 2023','XEEXZYAESTJ7'],['c5','IT Security: Defense against the digital dark arts','Course certificate','19 September 2023','RGPGMNYQ98M5']].map(c=>({id:'cert-'+c[0],g:'cert',t:c[1],s:`Google on Coursera, ${c[3]}`,by:'Google, on Coursera',type:c[2],when:c[3],img:[[c[0],c[1]+' certificate awarded to Denni Tan']],links:[['Verify on Coursera','https://coursera.org/verify/'+c[4]]]})),
+...[['ddas','DDAS Digital Literacy Workshop','Certificate of appreciation, volunteering at Ang Mo Kio CC','26 July 2026','Digital Defence Alliance Singapore'],['silver','Animation and Game-Making Competition: Silver Award','Game Category','2021','Ministry of Education, Singapore'],['praise22','Praise Award: Lifelong Learners','School award','2022','Yuying Secondary School'],['praise21','Praise Award: Lifelong Learners','School award','2021','Yuying Secondary School'],['smc','Yuying SMC Scholarship','Scholarship','2 September 2021','Yuying Secondary School'],['edu21','Edusave Scholarship','Scholarship','2021','Ministry of Education and People’s Association'],['char21','Edusave Character Award','Character award','2021','Ministry of Education and People’s Association'],['edu20','Edusave Scholarship','Scholarship','2020','Ministry of Education and People’s Association'],['math1','All Singapore Secondary Mathematics Competition','Participation, individual and team categories','21 August 2020','Clementi Town Secondary School','math2'],['praise19','Praise Award: Resilience & Responsibility','School award','2019','Yuying Secondary School']].map(c=>({id:'award-'+c[0],g:'award',t:c[1],s:`${c[4]}, ${c[3]}`,by:c[4],type:c[2],when:c[3],img:[c[0],c[5]].filter(Boolean).map(n=>[n,c[1]+' certificate awarded to Denni Tan'])})),
+{id:'cert-ai',g:'cert',t:'AI for Industry: Foundations in AI',s:'AI Singapore, 19 October 2024',by:'AI Singapore',type:'Certificate of completion',when:'19 October 2024',img:[['aisg','AI for Industry certificate awarded to Denni Tan']]}
+];
+const other=[['EBS Digital Competition, Journey of an Entrepreneur: Achievement Award','2022'],['Food Safety and Hygiene (SkillsFuture Singapore)','2021']];
+const $=i=>document.getElementById(i),f=s=>s.replace(/&/g,'&amp;').replace(/\[\[(.+?)\]\]/g,'<b class="tbc">$1</b>');
+const rank=p=>p.cover===0?0:p.img?1:2; // main project first, then projects with pictures
+items.sort((a,b)=>rank(a)-rank(b));
+document.querySelectorAll('[data-g]').forEach(e=>e.innerHTML=items.filter(p=>p.g===e.dataset.g).sort((a,b)=>rank(a)-rank(b)).map(p=>`<button class="p${p.cover===0?' lead':''}" data-id="${p.id}">${p.img&&p.cover!==0?`<img src="img/${p.img[0][0]}.jpg" alt="" loading="lazy">`:''}<div class="t"><strong>${f(p.t)}</strong><span>${f(p.s)}</span><span class="open">${p.g==='cert'||p.g==='award'?'View certificate':'View details'}</span></div></button>`).join(''));
+$('other').innerHTML=other.map(o=>`<li><span>${f(o[0])}</span><span>${o[1]}</span></li>`).join('');
+const d=$('d');let cur;
+const show=p=>{cur=p;$('dt').innerHTML=f(p.t);
+ const facts=[['My role',p.role],['Built with',p.tech],['Issued by',p.by],['Type',p.type],['Date',p.when],['Team',p.team]].filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${f(x[1])}</dd></div>`).join('');
+ $('db').innerHTML=`<dl class="facts">${facts}</dl>`+(p.about?`<h4>About the project</h4><p>${f(p.about)}</p>`:'')+(p.did?`<h4>What I did</h4><ul>${p.did.map(x=>`<li>${f(x)}</li>`).join('')}</ul>`:'')+(p.credit?`<h4>Team credit</h4><p>${f(p.credit)}</p>`:'')+(p.award?`<h4>Award</h4><p>${f(p.award)}</p>`:'')+(p.links?`<div class="go">${p.links.map(l=>`<a class="btn" href="${l[1]}">${l[0]}</a>`).join('')}</div>`:'')+(p.img?`<div class="media">${p.img.map(i=>`<img src="img/${i[0]}.jpg" alt="${f(i[1])}">`).join('')}</div>`:'');
+ if(!d.open){d.showModal();document.documentElement.style.overflow='hidden'}$('db').scrollTop=0};
+const go=s=>{const l=items.filter(p=>p.g===cur.g);show(l[(l.indexOf(cur)+s+l.length)%l.length])};
+const fromHash=()=>{const p=items.find(x=>x.id===location.hash.slice(1));if(p)show(p);else if(d.open)d.close()};
+document.addEventListener('click',e=>{const b=e.target.closest('.p');if(b)show(items.find(p=>p.id===b.dataset.id));if(e.target===d)d.close()});
+$('x').onclick=()=>d.close();$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
+d.addEventListener('close',()=>{document.documentElement.style.overflow='';document.querySelector(`[data-id="${cur.id}"]`)?.focus({preventScroll:true})});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+addEventListener('hashchange',fromHash);fromHash();
+}
+</script></body></html>
