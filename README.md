@@ -1,3 +1,8 @@
-# Denni Tan portfolio
+# Denni Tan, portfolio
 
-Source for my portfolio website. To add a project, copy one item in the list near the end of `index.html` and put its pictures in `img/`.
+The website at [dennixd.org](https://dennixd.org). Plain HTML, CSS and JavaScript.
+
+- `data.js` holds every project and certificate
+- `app.js` runs the menus, project window, 3D viewer and sound
+- `source/` has project files to view or download
+- `play/` has the City Saver game and the clickable A&W app design

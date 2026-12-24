@@ -1,0 +1,16 @@
+topic: ~Bird()
+language: enu
+
+# Defining extra concepts out of words or group of words
+#concept:(hello) [hello hi hey "good morning" greetings]
+
+# Catching inputs and triggering outputs
+#u:(e:onStart) $onStopped=1
+
+# Replying to speech
+#u:(~hello) ~hello
+
+
+u:(bird) your answer is correct. Did you know that they are the only animals with feathers, and they evolved from reptiles over 160 million years ago. Would you like to continue or stop? $correct=1
+
+u:(*) $incorrect=1

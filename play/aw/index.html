@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>A&amp;W app design prototype</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1c1440;color:#f3f0ff;font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+#fit{position:absolute;left:50%;top:0;width:375px;height:812px;transform-origin:0 0}
+#p{width:375px;height:812px;overflow:hidden;position:relative;background:#fda50f}
+#s{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}#s::-webkit-scrollbar{display:none}#s .b{position:relative;overflow:hidden}#s .b img{position:absolute;left:0;width:375px}
+.h{position:absolute;background:none;border:0;padding:0;cursor:pointer}.h:hover,.h:focus-visible{outline:3px solid #7c4dff;outline-offset:-3px;background:#7c4dff2e}.show .h{animation:g .9s}@keyframes g{0%,60%{background:#7c4dff66}}
+#f{position:absolute;left:0;bottom:0;width:375px;height:123px;background:url(footer.jpg) 0 0/375px 123px}
+</style></head><body><div id="fit"><div id="p"><div id="s" tabindex="0"></div><div id="f"></div></div></div><script>
+// Each screen: height, whether the bottom menu shows, and tap areas [x, y, width, height, next screen, label].
+const cat=[['rootbeer',107,185,'Root beer'],['burger',309,276,'Signature burger'],['snacks',590,215,'Snacks'],['chicken',812,150,'Chicken'],['desserts',980,205,'Desserts'],['student',1200,212,'Student meal']];
+const S={loading:[812,0,[[125,498,124,30,'login','Skip']]],login:[812,0,[[125,460,124,40,'menu','Log in'],[125,570,124,40,'menu','Sign up with phone number'],[125,616,124,40,'menu','Sign up with Apple ID']]],
+menu:[1545,1,cat.map(c=>[0,c[1],375,c[2],c[0],c[3]])],custom:[1149,1,[[20,940,320,36,'qr','Dine-in'],[20,980,320,50,'pay','Delivery']]],
+deals:[1837,1,[[0,120,375,560,'account','Rewards'],[0,830,375,780,'custom','Choose a deal']]],qr:[812,1,[[125,520,130,44,'dinein','Scan']]],dinein:[812,0,[[20,665,335,120,'prep-in','Place order']]],delivery:[812,0,[[20,665,335,120,'prep-del','Place order']]],
+'prep-in':[812,1,[[0,120,375,560,'done-in','Next: order is called']]],'prep-del':[812,1,[[0,120,375,560,'done-del','Next: out for delivery']]],'done-in':[812,1,[]],'done-del':[812,1,[]],
+pay:[812,0,[[10,205,355,120,'delivery','Pay by cash'],[10,358,355,120,'delivery','Pay by card']]],status:[812,1,[[15,250,345,125,'done-in','Dine-in status'],[15,390,345,125,'done-del','Delivery status']]],
+account:[812,1,[[0,355,375,64,'deals','Rewards and deals'],[0,555,375,64,'login','Log out']]]};
+for(const k of['rootbeer','burger','snacks','chicken','desserts'])S[k]=[2486,1,[[0,150,375,2300,'custom','Choose an item']]];S.student=[1614,1,[[0,150,375,1300,'custom','Choose a meal']]];
+const s=document.getElementById('s'),f=document.getElementById('f'),p=document.getElementById('p'),fit=document.getElementById('fit');
+const hs=l=>l.map(h=>`<button class="h" data-to="${h[4]}" aria-label="${h[5]}" title="${h[5]}" style="left:${h[0]}px;top:${h[1]}px;width:${h[2]}px;height:${h[3]}px"></button>`).join('');
+f.innerHTML=hs([[30,10,72,105,'menu','Menu'],[102,10,56,105,'deals','Discount'],[158,10,56,105,'qr','QR scanner'],[214,10,64,105,'status','Food status'],[278,10,70,105,'account','Account']]);
+let T;const go=k=>{clearTimeout(T);const[h,bar,l]=S[k],src=`<img alt="" src="${k}.jpg"`;f.hidden=!bar;f.style.display=bar?'':'none';
+ // The bottom menu is drawn into the design's long screens at 689 px, so cut it out there and pin a real one.
+ const cut=bar&&h>812;const at=y=>cut&&y>689?Math.max(689,y-123):y;const n=l.map(a=>{const y=at(a[1]);return[a[0],y,a[2],at(a[1]+a[3])-y,a[4],a[5]]});
+ s.innerHTML=(cut?`<div class="b" style="height:689px">${src} style="top:0"></div><div class="b" style="height:${h-812}px">${src} style="top:-812px"></div><div style="height:123px"></div>`:`<div class="b" style="height:812px">${src} style="top:0"></div>`)+hs(n);s.scrollTop=0;if(k==='loading')T=setTimeout(()=>go('login'),2500)};
+document.onclick=e=>{const b=e.target.closest('.h');if(b)go(b.dataset.to);else{p.classList.remove('show');void p.offsetWidth;p.classList.add('show')}};
+const z=()=>{const k=Math.min(innerHeight/812,innerWidth/375);fit.style.transform=`scale(${k}) translateX(-50%)`};addEventListener('resize',z);z();go('loading');
+</script></body></html>

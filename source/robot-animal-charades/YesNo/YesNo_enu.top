@@ -1,0 +1,15 @@
+topic: ~YesNo()
+language: enu
+
+# Defining extra concepts out of words or group of words
+#concept:(hello) [hello hi hey "good morning" greetings]
+
+# Catching inputs and triggering outputs
+#u:(e:onStart) $onStopped=1
+
+# Replying to speech
+#u:(~hello) ~hello
+
+u:([yes yeah ye yuh]) Let's go! The theme of the charades are animals $yes=1
+
+u:([no nah meh "no thanks"]) aw let's play next time $no=1
