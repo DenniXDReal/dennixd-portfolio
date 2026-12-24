@@ -19,8 +19,7 @@ $('burger').onclick=()=>{const o=nav.classList.toggle('open');$('burger').setAtt
 
 // Moving strip on the home page
 if($('reel')){const card=(p,copy)=>`<button data-id="${p.id}"${copy?' tabindex="-1" aria-hidden="true"':''}><img src="img/${cover(p)}.jpg" alt=""><strong>${f(p.t)}</strong></button>`,l=featured.map(get);
- $('reel').innerHTML=l.map(p=>card(p)).join('')+(still?'':l.map(p=>card(p,1)).join(''));
- $('hold').hidden=still;$('hold').onclick=()=>{const s=$('strip').classList.toggle('held');$('hold').textContent=s?'Start moving':'Stop moving'}}
+ $('reel').innerHTML=l.map(p=>card(p)).join('')+(still?'':l.map(p=>card(p,1)).join(''));}
 
 // Project lists
 const list=$('list');

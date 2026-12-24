@@ -2,7 +2,7 @@
   "name": "office-bots",
   "projectId": "d00a06c6-2fd9-4144-b155-95f0747beb68",
   "description": "Blank Library",
-  "main": "NewActivity.xaml",
+  "main": "TaskA.xaml",
   "dependencies": {
     "UiPath.Excel.Activities": "[2.23.2-preview]",
     "UiPath.GSuite.Activities": "[2.5.6]",
