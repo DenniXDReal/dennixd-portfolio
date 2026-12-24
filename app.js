@@ -41,6 +41,10 @@ if(list){const all=items.filter(p=>p.g===list.dataset.g),chips=$('chips');let se
  draw('all')}
 document.querySelectorAll('[data-certs]').forEach(e=>e.innerHTML=items.filter(p=>p.g===e.dataset.certs).map(p=>`<button class="p" data-id="${p.id}"><img src="img/${p.img[0][0]}.jpg" alt="" loading="lazy"><div><strong>${f(p.t)}</strong><span>${f(p.s)}</span></div></button>`).join(''));
 
+// Contact page
+if($('msg')){$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('dennixdmain@gmail.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Copy failed'}beep(520);setTimeout(()=>$('copy').textContent='Copy',2000)};
+ $('msg').onsubmit=e=>{e.preventDefault();const v=new FormData(e.target);location.href=`mailto:dennixdmain@gmail.com?subject=${encodeURIComponent(v.get('subject'))}&body=${encodeURIComponent(v.get('body')+'\n\n'+v.get('name'))}`;beep(620,.12)}}
+
 // Details window
 let cur,from,lib;
 const viewer=(n,view)=>`<model-viewer src="models/${n}.glb" poster="img/m-${n}.jpg" alt="3D model you can turn" camera-controls ${view?`camera-orbit="${view[2]}deg ${view[3]}deg 105%"`:still?'':'auto-rotate auto-rotate-delay="800"'} touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.6" exposure="1.1" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 180deg auto"></model-viewer>`;
