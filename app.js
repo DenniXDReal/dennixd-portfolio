@@ -18,8 +18,8 @@ $('burger').onclick=()=>{const o=nav.classList.toggle('open');$('burger').setAtt
 const LAB='https://status.dennixd.org/api/status',labLink=v=>{$('lab').hidden=!v;try{v?localStorage.setItem('lab',1):localStorage.removeItem('lab')}catch{}};
 try{if(localStorage.getItem('lab'))$('lab').hidden=false}catch{}
 if(document.body.dataset.page==='homelab')$('lab').hidden=false;
-else fetch(LAB).then(r=>r.json()).then(d=>{labLink(!!d);const h=$('live');if(!h||!d||Date.now()-d.at>3e5)return;const all=[...d.services,...d.devices],down=all.filter(x=>x.status==='down').map(x=>x.name),ai=d.devices.find(x=>x.ai?.model)?.ai.model,p=h.querySelectorAll('strong,span');
- p[0].textContent=down.length?`Down right now: ${down.join(', ')}`:'My homelab is up and running';p[1].textContent=`${d.services.filter(s=>s.status==='up').length} of ${d.services.length} sites and servers up${ai?`. AI model running now: ${ai}`:''}`;h.hidden=false}).catch(()=>labLink(false));
+else fetch(LAB).then(r=>r.json()).then(d=>{labLink(!!d);const h=$('live');if(!h||!d||Date.now()-d.at>3e5)return;const sv=d.services.filter(s=>s.status!=='off'&&!(s.id==='minecraft'&&s.status!=='up')),all=[...sv,...d.devices],down=all.filter(x=>x.status==='down').map(x=>x.name),ai=d.devices.find(x=>x.ai?.model)?.ai.model,p=h.querySelectorAll('strong,span');
+ p[0].textContent=down.length?`Down right now: ${down.join(', ')}`:'My homelab is up and running';p[1].textContent=`${sv.filter(s=>s.status==='up').length} of ${sv.length} sites and servers up${ai?`. AI model running now: ${ai}`:''}`;h.hidden=false}).catch(()=>labLink(false));
 
 // Moving strip on the home page: drifts left to right; scroll, drag or swipe to push it either way
 if($('reel')){const reel=$('reel'),strip=$('strip'),l=featured.map(get),card=(p,copy)=>`<button data-id="${p.id}"${copy?' tabindex="-1" aria-hidden="true"':''}><img src="img/${cover(p)}.jpg" alt="" draggable="false"><strong>${f(p.t)}</strong></button>`;
