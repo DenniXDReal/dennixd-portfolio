@@ -1,6 +1,6 @@
 {
 const $=i=>document.getElementById(i),f=s=>s.replace(/&/g,'&amp;'),get=i=>items.find(p=>p.id===i);
-const cover=p=>p.cover===0||!p.img?'':p.img[0][0]; // the Open House game's pixel art only shows inside its details
+const cover=p=>p.cover||(p.img?p.img[0][0]:''); // the Open House game has its own cover, so its pixel art only shows inside its details
 const tags=p=>p.tech?`<ul class="tags" aria-label="Tech stack">${p.tech.split(', ').map(t=>`<li>${f(t)}</li>`).join('')}</ul>`:'';
 const d=$('d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:961px)');
 
@@ -23,7 +23,9 @@ else fetch(LAB).then(r=>r.json()).then(d=>{labLink(!!d);const h=$('live');if(!h|
  p[0].textContent=down.length?`Down right now: ${down.join(', ')}`:'My homelab is up and running';p[1].textContent=`${sv.filter(s=>s.status==='up').length} of ${sv.length} sites and servers up${ai?`. AI model running now: ${ai}`:''}`;h.hidden=false}).catch(()=>labLink(false));
 
 // Featured projects: whole cards only. Moves one card at a time, left to right; arrows, scroll, drag or swipe also move it.
-if($('reel')){const reel=$('reel'),strip=$('strip'),l=featured.map(get),card=(p,copy)=>`<button data-id="${p.id}"${copy?' tabindex="-1" aria-hidden="true"':''}><img src="img/${cover(p)}.jpg" alt="" draggable="false"><span><strong>${f(p.t)}</strong><span>${f(p.s)}</span></span></button>`;
+if($('reel')){const reel=$('reel'),strip=$('strip'),n0=+getComputedStyle(reel).getPropertyValue('--n')||3,rest=featured.slice(n0),
+  // the best ones show first; the next best wait on both sides, so either direction brings them in first
+  l=[...featured.slice(0,n0),...rest.filter((_,i)=>i%2),...rest.filter((_,i)=>!(i%2)).reverse()].map(get),card=(p,copy)=>`<button data-id="${p.id}"${copy?' tabindex="-1" aria-hidden="true"':''}><img src="img/${cover(p)}.jpg" alt="" draggable="false"><span><strong>${f(p.t)}</strong><span>${f(p.s)}</span></span></button>`;
  reel.innerHTML=l.map(p=>card(p)).join('')+l.map(p=>card(p,1)).join('');
  let x=0,to=0,last=0,wait=0,hover=false,focus=false,drag=null,moved=false,wheel=0,wheelAt=0;
  const unit=()=>reel.children[1].offsetLeft-reel.children[0].offsetLeft,near=()=>Math.round(x/unit())*unit();
